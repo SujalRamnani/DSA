@@ -12,19 +12,26 @@ public:
         if (head==NULL || head->next==NULL) return NULL;
         ListNode* slow=head;
         ListNode* fast=head;
+
         while(fast!=NULL && fast->next!=NULL){
             slow=slow->next;
             fast=fast->next->next;
+
             if (slow==fast) break;
         }
         if (slow!=fast) return NULL;
+
+        //jiss point pe slow aur fast first time mile uss point ko note karo
+        //abb uske baad se sirf slow ko aage badhao
+        //head se temp ko bhi nikalo..jab temp aur slow barabr tab rukk jao
+
         ListNode* temp=head;
         while(slow!=temp){
             slow=slow->next;
             temp=temp->next;
         }
-        ///loop tuta tab slow aur temp dono same point pe honge
-        return temp;
+        return slow;
+
         
     }
 };
