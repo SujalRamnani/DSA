@@ -12,28 +12,26 @@ class Solution {
 public:
     int getDecimalValue(ListNode* head) {
         if (head==NULL) return 0;
-        //pehle linkedlist ko reverse kardo fir piche se badhao
-        ListNode* prev=NULL;
+        //pehle reverse karo
         ListNode* curr=head;
+        ListNode* prev=NULL;
         while(curr!=NULL){
             ListNode* next=curr->next;
             curr->next=prev;
             prev=curr;
             curr=next;
         }
-        //naya head prev hai
         ListNode* newHead=prev;
-        int sum=0;
-        int power=0;
-
         ListNode* temp=newHead;
+       int sum=0;
+       int power=0;
         while(temp!=NULL){
             sum+=temp->val*pow(2,power);
             power++;
             temp=temp->next;
 
         }
-return sum;
+        return sum;
         
     }
 };
