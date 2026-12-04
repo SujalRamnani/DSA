@@ -10,53 +10,48 @@
  */
 class Solution {
 public:
-void reverse(ListNode* head,int size){
+ListNode* reverse(ListNode* head,int times){
     ListNode* curr=head;
     ListNode* prev=NULL;
-    while(size--){
+    while(times--){
         ListNode* next=curr->next;
         curr->next=prev;
         prev=curr;
         curr=next;
-
     }
-
+    return prev;
 }
     ListNode* swapPairs(ListNode* head) {
-        if (head==NULL) return NULL;
+        if (head==NULL) return head;
+           int size=2;
         ListNode* left=head;
         ListNode* right;
         ListNode* prevLeft=NULL;
-        int size=2;
         ListNode* res=NULL;
+
         while(true){
             right=left;
-            for(int i=0;i<(size-1);i++) {
+            for(int i=0;i<(size-1);i++){
                 if (right==NULL) break;
                 right=right->next;
             }
+           
             if (right){
-                ListNode* leftNext=right->next;
-                reverse(left,size);
-
-                //abb agar prevleft hai toh 
-                if (prevLeft) prevLeft->next=right;
-                prevLeft=left; ///nhi hai previous left toh uska next right
-                 if (res==NULL) res=right;
-                left=leftNext;
-
+                 ListNode* nextLeft=right->next;
+                 reverse(left,size);
+                
+             if (prevLeft)   prevLeft->next=right;
+                if (res==NULL) res=right;
+                prevLeft=left;
+                
+                left=nextLeft;
             }
             else{
-                //abb khatm right hai hi nhi
-               if (prevLeft) prevLeft->next=left;
+             if (prevLeft)   prevLeft->next=left;
                 if (res==NULL) res=left;
                 break;
-
-
             }
-
         }
         return res;
-        
     }
 };
