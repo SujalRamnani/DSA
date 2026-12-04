@@ -10,47 +10,47 @@
  */
 class Solution {
 public:
-void reverse(ListNode* head,int times){
+ListNode* reverse(ListNode* head,int times){
     ListNode* curr=head;
-        ListNode* prev=NULL;
-        while(times--){
-            ListNode* next=curr->next;
-            curr->next=prev;
-            prev=curr;
-            curr=next;
-        }
-
+    ListNode* prev=NULL;
+    while(times--){
+        ListNode* next=curr->next;
+        curr->next=prev;
+        prev=curr;
+        curr=next;
+    }
+    return prev;
 }
     ListNode* reverseKGroup(ListNode* head, int k) {
-
- if (head==NULL) return NULL;
+         if (head==NULL) return head;
+           int size=k;
         ListNode* left=head;
         ListNode* right;
         ListNode* prevLeft=NULL;
-        int size=k;
         ListNode* res=NULL;
+
         while(true){
             right=left;
             for(int i=0;i<(size-1);i++){
                 if (right==NULL) break;
-                 right=right->next;
+                right=right->next;
             }
+           
             if (right){
-                ListNode* nextLeft=right->next;
-                reverse(left,size);
-                if (prevLeft)   prevLeft->next=right;
-                prevLeft=left;
+                 ListNode* nextLeft=right->next;
+                 reverse(left,size);
+                
+             if (prevLeft)   prevLeft->next=right;
                 if (res==NULL) res=right;
-                left=nextLeft;  
+                prevLeft=left;
+                
+                left=nextLeft;
             }
-
             else{
-                //khatm sab
-                if (prevLeft) prevLeft->next=left;
+             if (prevLeft)   prevLeft->next=left;
                 if (res==NULL) res=left;
                 break;
             }
-
         }
         return res;
         
