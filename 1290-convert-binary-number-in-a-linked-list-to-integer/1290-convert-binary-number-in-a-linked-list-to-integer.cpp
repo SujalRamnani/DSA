@@ -12,7 +12,6 @@ class Solution {
 public:
     int getDecimalValue(ListNode* head) {
         if (head==NULL) return 0;
-        //pehle reverse karo
         ListNode* curr=head;
         ListNode* prev=NULL;
         while(curr!=NULL){
@@ -23,14 +22,14 @@ public:
         }
         ListNode* newHead=prev;
         ListNode* temp=newHead;
-       int sum=0;
-       int power=0;
+        int sum=0;int power=0;
         while(temp!=NULL){
             sum+=temp->val*pow(2,power);
             power++;
             temp=temp->next;
 
         }
+
         return sum;
         
     }
