@@ -1,6 +1,8 @@
 class Solution {
 public:
-void reverse(vector<int>& arr,int i,int j){
+void reverse(vector<int> &arr,int i,int j){
+    int n=arr.size();
+
     while(i<j){
         int temp=arr[i];
         arr[i]=arr[j];
