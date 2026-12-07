@@ -2,18 +2,18 @@ class Solution {
 public:
     void moveZeroes(vector<int>& arr) {
         int n=arr.size();
-        int i=-1;
-        for(int j=0;j<n;j++){
-            if (arr[j]==0 ){
-                i=j;
-                break; //first zero mil gya
+        int j=-1;
+        for(int i=0;i<n;i++){
+            if (arr[i]==0){
+                j=i;
+                break;
             }
         }
-        if (i<0) return;
-        for(int j=i+1;j<n;j++){
-            if (arr[j]!=0){
-                swap(arr[j],arr[i]);
-                i++;
+        if (j<0) return;
+        for(int i=j+1;i<n;i++){
+            if (arr[i]!=0){
+                swap(arr[i],arr[j]);
+                j++;
             }
         }
         
