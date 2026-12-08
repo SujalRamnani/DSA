@@ -7,7 +7,8 @@ public:
 
         for(int i=0;i<m;i++){
             for(int j=0;j<n;j++){
-                ans[j][i]=arr[i][j];
+                ans[j][i] = arr[i][j];
+                //original arr[i][j]=>goes to ans[j][i]
             }
         }
 
