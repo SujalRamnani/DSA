@@ -12,7 +12,7 @@ public:
             suffix[n-1]=arr[n-1];
             for(int i=n-2;i>=0;i--) suffix[i]=arr[i]*suffix[i+1];
            
-           vector<int> ans(n,1);
+           vector<int> ans(n,0);
             for(int i=0;i<n;i++){
                 int left;
                 int right;
