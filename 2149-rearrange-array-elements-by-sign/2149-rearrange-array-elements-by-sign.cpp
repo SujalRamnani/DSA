@@ -2,34 +2,36 @@ class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& arr) {
         int n=arr.size();
-         vector<int> ans(n,0);
-         vector<int> pos;
-         vector<int> neg;
-         for(int x:arr){
-            if (x>0) pos.push_back(x);
-            else neg.push_back(x);
-         }
+        vector<int> pos;
+        vector<int> neg;
 
+        for(int i=0;i<n;i++){
+            if (arr[i]>0) pos.push_back(arr[i]);
+            else neg.push_back(arr[i]);
+        }
         int i=0,j=0;
-        int k=0;
-        while(i<pos.size() && j<neg.size()){
-            ans[k]=pos[i];
-            k++;i++;
+        vector<int> ans;
+        int p=pos.size();int q=neg.size();
+        while(i<p && j<q){
+            ans.push_back(pos[i]);
+            i++;
 
-            ans[k]=neg[j];
-            k++;j++;
+            ans.push_back(neg[j]);
+            j++;
+        }
+        if (i==p){
+            while(j<q) {
+                  ans.push_back(neg[j]);
+            j++;
+            }
+        }
 
-        }
-        while(i<pos.size()){
-             ans[k]=pos[i];
-            k++;i++;
-        }
-        while(j<neg.size()){
-            ans[k]=neg[j];
-            k++;j++;
+        if (j==q){
+            while(i<p){
+                ans.push_back(pos[i]);
+            i++;
+            }
         }
         return ans;
-
-        
     }
 };
