@@ -2,16 +2,15 @@ class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& arr) {
         int n=arr.size();
-        vector<int> ans(n,0);
+       
         vector<int> prefix(n,0);
         prefix[0]=arr[0];
-        for(int i=1;i<n;i++) prefix[i]=prefix[i-1]*arr[i];
+        for(int i=1;i<n;i++) prefix[i]=arr[i]*prefix[i-1];
 
-        vector<int> suffix(n,0);
+          vector<int> suffix(n,0);
         suffix[n-1]=arr[n-1];
-
         for(int i=n-2;i>=0;i--) suffix[i]=arr[i]*suffix[i+1];
-
+            vector<int> ans(n,0);
         for(int i=0;i<n;i++){
             int left,right;
 
@@ -22,7 +21,6 @@ public:
             else right=suffix[i+1];
 
             ans[i]=left*right;
-
         }
         return ans;
     }
