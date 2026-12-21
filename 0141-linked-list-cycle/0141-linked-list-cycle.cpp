@@ -9,7 +9,7 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        if (head==NULL || head->next==NULL) return false;
+        if (head==NULL || head->next==NULL) return NULL;
         ListNode* slow=head;
         ListNode* fast=head;
         while(fast!=NULL && fast->next!=NULL){
@@ -20,6 +20,5 @@ public:
         }
         if (slow==fast) return true;
         return false;
-        
     }
 };
